@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame 01–90: Kinetic Manifesto — Scroll-Scrubbed 24fps Motion Edit</title>
+  <meta name="description" content="Turn scroll velocity into a cut-on-action title sequence with live SMPTE timecode, exact 24fps film-gate shutter ticks, SVG masks, and switchable aspect-ratio mattes. Project #004 of 100 Websites in 30 Days." />
+  <link rel="canonical" href="https://frame-01-90.vercel.app/" />
+  <meta name="theme-color" content="#070708" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Frame 01–90: Kinetic Manifesto" />
+  <meta property="og:description" content="Scroll-scrubbed 90-frame editorial motion-edit poster with exact 24fps film-gate shutter ticks, live SMPTE timecode, and switchable aspect-ratio mattes." />
+  <meta property="og:url" content="https://frame-01-90.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frame 01–90: Kinetic Manifesto" />
+  <meta property="og:image" content="https://frame-01-90.vercel.app/og-frame-01-90.png" />
+  <meta property="og:image:alt" content="Frame 01–90 Kinetic Manifesto brutalist 24fps motion-edit poster with SMPTE timecode and aspect-ratio mattes" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Frame 01–90: Kinetic Manifesto" />
+  <meta name="twitter:description" content="Turn scroll velocity into a cut-on-action title sequence with live timecode and aspect-ratio mattes." />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:image" content="https://frame-01-90.vercel.app/og-frame-01-90.png" />
+
+  <!-- Google Fonts: Syne, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org JSON-LD @graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Frame 01–90: Kinetic Manifesto",
+        "url": "https://frame-01-90.vercel.app/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript enabled modern browser",
+        "description": "Scroll-scrubbed 90-frame editorial motion-edit poster with exact 24fps film-gate shutter ticks, live SMPTE timecode, SVG aperture masks, switchable aspect-ratio mattes, synthesized shutter audio, client-side PNG frame export, and CMX-style EDL generation.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "alternateName": "Neal Frazier Tech",
+          "url": "https://www.nealfrazier.tech/autopilot-100",
+          "sameAs": [
+            "https://x.com/nealfraziertech",
+            "https://github.com/1nc0gn30"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the 24fps scroll-scrubbed film-gate work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scroll position across the reel track is mapped deterministically to discrete integer frames 01 through 90 using GSAP ScrollTrigger. At each frame boundary the SMPTE timecode updates, the SVG aperture mask interpolates, and an optional WebAudio mechanical shutter click fires on frame transitions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Frame 01–90 send any data to a server or require a paywall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Frame 01–90 is 100% free, open-access, and runs completely client-side in your browser. Custom headline edits, aspect-ratio mattes, synthesized WebAudio ticks, EDL downloads, and 1920x1080 PNG frame exports execute locally with zero backend dependencies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I export a frame or edit decision list from the manifesto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Control Console below the reel stage to click Export Frame PNG for an immediate 1920x1080 high-resolution snapshot of the current frame with active mattes and guides, or use Copy EDL and Download .EDL to save the CMX-style 90-frame cut list."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Motion Libraries: GSAP + ScrollTrigger + SplitType (with graceful client-side fallbacks) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #070708;
+      --bg-panel: #0e0e11;
+      --bg-panel-2: #141418;
+      --ink-bone: #f2efe9;
+      --ink-dim: #9e9b93;
+      --ink-faint: rgba(242, 239, 233, 0.16);
+      --ink-hair: rgba(242, 239, 233, 0.14);
+      --accent-red: #ff3b1f;
+      --accent-amber: #e5a93c;
+      --stage-bg: #070708;
+      --stage-ink: #f2efe9;
+      --stage-accent: #ff3b1f;
+      --stage-muted: rgba(242, 239, 233, 0.56);
+      --stage-line: rgba(242, 239, 233, 0.18);
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --hud-h: 58px;
+      --timeline-h: 64px;
+      --matte-top: 0%;
+      --matte-side: 0%;
+      --radius: 2px;
+      --ease-cut: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-obsidian);
+      color: var(--ink-bone);
+      overflow-x: clip;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--ink-hair);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius);
+      transition: background 140ms var(--ease-cut), color 140ms var(--ease-cut), border-color 140ms var(--ease-cut), transform 120ms ease;
+    }
+
+    button:hover {
+      border-color: var(--ink-bone);
+      background: rgba(242, 239, 233, 0.08);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-red);
+      outline-offset: 2px;
+    }
+
+    button.is-active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #070708;
+      font-weight: 700;
+    }
+
+    button.is-active-bone {
+      background: var(--ink-bone);
+      border-color: var(--ink-bone);
+      color: #070708;
+      font-weight: 700;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Sticky Top Director HUD */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      min-height: var(--hud-h);
+      background: rgba(7, 7, 8, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ink-hair);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      gap: 10px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      flex: 0 0 auto;
+      box-shadow: 0 0 10px rgba(255, 59, 31, 0.65);
+    }
+
+    .rec-dot.is-playing {
+      animation: recPulse 0.9s steps(2, end) infinite;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .hud-title-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      min-width: 0;
+    }
+
+    .hud-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hud-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--ink-hair);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--radius);
+    }
+
+    .hud-stat .lbl {
+      font-size: 10px;
+      color: var(--ink-dim);
+    }
+
+    .hud-stat .val {
+      color: var(--ink-bone);
+      font-weight: 700;
+    }
+
+    .hud-stat.is-tc .val {
+      color: var(--accent-red);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hud-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0 10px;
+      height: 44px;
+      white-space: nowrap;
+    }
+
+    .hud-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink-bone);
+      border: 1px solid var(--ink-hair);
+      min-height: 44px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .hud-link:hover {
+      border-color: var(--ink-bone);
+      background: rgba(242, 239, 233, 0.08);
+    }
+
+    /* Scroll-Scrubbed 90-Frame Reel Stage */
+    .reel-track {
+      position: relative;
+      height: 520vh;
+      width: 100%;
+    }
+
+    .reel-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: #030304;
+      padding-top: var(--hud-h);
+      padding-bottom: var(--timeline-h);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-shell {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--stage-bg);
+      color: var(--stage-ink);
+      transition: background 120ms linear, color 120ms linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-shell.is-inverted {
+      filter: invert(1) hue-rotate(180deg);
+    }
+
+    /* Film Stock Palettes */
+    .stage-shell[data-stock="bone"] {
+      --stage-bg: #f2efe9;
+      --stage-ink: #0a0a0b;
+      --stage-accent: #d92b11;
+      --stage-muted: rgba(10, 10, 11, 0.58);
+      --stage-line: rgba(10, 10, 11, 0.18);
+    }
+
+    .stage-shell[data-stock="vermilion"] {
+      --stage-bg: #ff3b1f;
+      --stage-ink: #070708;
+      --stage-accent: #f2efe9;
+      --stage-muted: rgba(7, 7, 8, 0.68);
+      --stage-line: rgba(7, 7, 8, 0.24);
+    }
+
+    .stage-shell[data-stock="tungsten"] {
+      --stage-bg: #141210;
+      --stage-ink: #f0dfb8;
+      --stage-accent: #e5a93c;
+      --stage-muted: rgba(240, 223, 184, 0.58);
+      --stage-line: rgba(240, 223, 184, 0.2);
+    }
+
+    /* Grain Texture Layer */
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.08;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .grain-layer.is-off {
+      opacity: 0;
+    }
+
+    /* Subtle Scanlines */
+    .scan-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 28;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.06) 4px
+      );
+      opacity: 0.45;
+    }
+
+    /* Background Oversized Ghost Numeral */
+    .ghost-frame {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 4;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(180px, 44vw, 520px);
+      line-height: 0.8;
+      letter-spacing: -0.06em;
+      color: var(--stage-ink);
+      opacity: 0.055;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* Optical SVG Aperture Mask Layer */
+    .aperture-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* Sprocket Rails (Left/Right) */
+    .sprocket-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      z-index: 24;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      opacity: 0.34;
+    }
+
+    .sprocket-rail.left { left: 6px; }
+    .sprocket-rail.right { right: 6px; }
+
+    .sprocket-hole {
+      width: 12px;
+      height: 18px;
+      border-radius: 3px;
+      border: 1px solid var(--stage-ink);
+      background: rgba(0, 0, 0, 0.35);
+      flex: 0 0 auto;
+    }
+
+    /* Dynamic Aspect Ratio Matte Frame */
+    .matte-bar {
+      position: absolute;
+      background: #020203;
+      z-index: 40;
+      pointer-events: none;
+      transition: height 260ms var(--ease-cut), width 260ms var(--ease-cut);
+    }
+
+    .matte-bar.top { top: 0; left: 0; right: 0; height: var(--matte-top); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .matte-bar.bottom { bottom: 0; left: 0; right: 0; height: var(--matte-top); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .matte-bar.left { top: 0; bottom: 0; left: 0; width: var(--matte-side); border-right: 1px solid rgba(255, 255, 255, 0.08); }
+    .matte-bar.right { top: 0; bottom: 0; right: 0; width: var(--matte-side); border-left: 1px solid rgba(255, 255, 255, 0.08); }
+
+    /* Safe Guides + Crosshair */
+    .guides-layer {
+      position: absolute;
+      top: var(--matte-top);
+      bottom: var(--matte-top);
+      left: var(--matte-side);
+      right: var(--matte-side);
+      z-index: 36;
+      pointer-events: none;
+      transition: inset 260ms var(--ease-cut), opacity 180ms ease;
+    }
+
+    .guides-layer.is-off {
+      opacity: 0;
+    }
+
+    .guide-box {
+      position: absolute;
+      border: 1px dashed var(--stage-line);
+    }
+
+    .guide-box.action {
+      inset: 5%;
+    }
+
+    .guide-box.title {
+      inset: 10%;
+      border-style: solid;
+      border-color: var(--stage-line);
+      opacity: 0.45;
+    }
+
+    .guide-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--stage-accent);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .guide-corner.tl { top: 18px; left: 18px; border-top-width: 2px; border-left-width: 2px; }
+    .guide-corner.tr { top: 18px; right: 18px; border-top-width: 2px; border-right-width: 2px; }
+    .guide-corner.bl { bottom: 18px; left: 18px; border-bottom-width: 2px; border-left-width: 2px; }
+    .guide-corner.br { bottom: 18px; right: 18px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .crosshair-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 180ms ease;
+    }
+
+    .crosshair-layer.is-off {
+      opacity: 0;
+    }
+
+    .crosshair-mark {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      opacity: 0.48;
+    }
+
+    .crosshair-mark::before,
+    .crosshair-mark::after {
+      content: '';
+      position: absolute;
+      background: var(--stage-accent);
+    }
+
+    .crosshair-mark::before {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+    }
+
+    .crosshair-mark::after {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    /* Stage Inner Meta Corners */
+    .stage-meta {
+      position: absolute;
+      z-index: 38;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stage-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: top 260ms var(--ease-cut), bottom 260ms var(--ease-cut), left 260ms var(--ease-cut), right 260ms var(--ease-cut);
+    }
+
+    .stage-meta.tl { top: calc(var(--matte-top) + 18px); left: calc(var(--matte-side) + 38px); }
+    .stage-meta.tr { top: calc(var(--matte-top) + 18px); right: calc(var(--matte-side) + 38px); }
+    .stage-meta.bl { bottom: calc(var(--matte-top) + 18px); left: calc(var(--matte-side) + 38px); }
+    .stage-meta.br { bottom: calc(var(--matte-top) + 18px); right: calc(var(--matte-side) + 38px); }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 7px;
+      border: 1px solid var(--stage-line);
+      background: rgba(0, 0, 0, 0.16);
+      color: var(--stage-ink);
+      font-weight: 700;
+    }
+
+    /* Poster Content Plane */
+    .poster-plane {
+      position: relative;
+      z-index: 20;
+      width: min(92vw, 1180px);
+      padding: clamp(16px, 3vw, 48px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 22px);
+      will-change: transform, filter;
+    }
+
+    .act-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1.1vw, 12px);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stage-accent);
+      font-weight: 700;
+    }
+
+    .act-eyebrow::before,
+    .act-eyebrow::after {
+      content: '';
+      width: clamp(16px, 3vw, 40px);
+      height: 1px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .manifesto-headline-wrap {
+      overflow: hidden;
+      padding: 6px 8px;
+      max-width: 100%;
+    }
+
+    .manifesto-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.1rem, 7.2vw, 6.9rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--stage-ink);
+      will-change: transform;
+      word-break: break-word;
+    }
+
+    .manifesto-headline .char,
+    .manifesto-headline .st-char {
+      display: inline-block;
+      will-change: transform, opacity;
+      transition: transform 80ms linear;
+    }
+
+    .manifesto-sub {
+      margin: 0;
+      max-width: 60ch;
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.65vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--stage-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Kinetic Velocity Bars */
+    .velocity-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 28px;
+      margin-top: 6px;
+    }
+
+    .v-bar {
+      width: 4px;
+      height: 6px;
+      background: var(--stage-accent);
+      border-radius: 1px;
+      transition: height 90ms ease-out, opacity 90ms ease-out;
+      opacity: 0.55;
+    }
+
+    /* Leader Flash Overlay (Frames 01-03) */
+    .leader-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 42;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 90ms linear;
+    }
+
+    .leader-ring {
+      width: min(46vmin, 320px);
+      height: min(46vmin, 320px);
+      border-radius: 50%;
+      border: 2px solid var(--stage-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 11vw, 7rem);
+      font-weight: 800;
+      color: var(--stage-accent);
+      background: rgba(7, 7, 8, 0.35);
+    }
+
+    /* Scroll Hint */
+    .scroll-cue {
+      position: absolute;
+      bottom: calc(var(--matte-top) + 46px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 39;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stage-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+
+    .scroll-cue.is-hidden {
+      opacity: 0;
+    }
+
+    /* Fixed 90-Frame Film-Gate Shutter Tick Timeline */
+    .timeline-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--timeline-h);
+      z-index: 80;
+      background: rgba(7, 7, 8, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--ink-hair);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+    }
+
+    .tl-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 78px;
+    }
+
+    .tl-label strong {
+      color: var(--ink-bone);
+    }
+
+    .tl-track-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .tl-ticks {
+      position: relative;
+      width: 100%;
+      height: 30px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(242, 239, 233, 0.22);
+    }
+
+    .tl-tick {
+      width: 1px;
+      height: 8px;
+      background: rgba(242, 239, 233, 0.28);
+      pointer-events: none;
+      flex: 0 0 auto;
+    }
+
+    .tl-tick.is-major {
+      height: 15px;
+      background: rgba(242, 239, 233, 0.65);
+    }
+
+    .tl-tick.is-cut {
+      width: 2px;
+      height: 24px;
+      background: var(--accent-red);
+    }
+
+    .tl-tick.is-passed {
+      background: var(--ink-bone);
+    }
+
+    .tl-playhead {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: var(--accent-red);
+      box-shadow: 0 0 10px rgba(255, 59, 31, 0.85);
+      pointer-events: none;
+      transform: translateX(-1px);
+    }
+
+    .tl-playhead::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -4px;
+      width: 10px;
+      height: 6px;
+      background: var(--accent-red);
+    }
+
+    .tl-cut-tags {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-dim);
+      pointer-events: none;
+      letter-spacing: 0.06em;
+    }
+
+    .tl-step-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tl-step-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Editorial Control Console & Sections Below Stage */
+    .studio-wrap {
+      position: relative;
+      z-index: 50;
+      background: var(--bg-obsidian);
+      border-top: 1px solid var(--ink-hair);
+      padding: clamp(32px, 5vw, 68px) clamp(16px, 4vw, 48px) calc(var(--timeline-h) + 40px);
+    }
+
+    .studio-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--ink-hair);
+      padding-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-dim);
+    }
+
+    /* Brutalist Bento Grid */
+    .console-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--ink-hair);
+      padding: 20px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--ink-hair);
+      padding-bottom: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-bone);
+    }
+
+    .panel-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0 12px;
+    }
+
+    .btn-primary {
+      background: var(--ink-bone);
+      color: #070708;
+      border-color: var(--ink-bone);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #070708;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tel-cell {
+      border: 1px solid var(--ink-hair);
+      background: var(--bg-panel-2);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tel-cell .k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .tel-cell .v {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-bone);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .tel-cell .v.is-red {
+      color: var(--accent-red);
+    }
+
+    /* Frame Editor Form */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--ink-hair);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      color: var(--ink-bone);
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* EDL Code Box */
+    .edl-box {
+      background: #060607;
+      border: 1px solid var(--ink-hair);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.6;
+      color: #d6d3cb;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 220px;
+      margin: 0;
+    }
+
+    /* Act Index Cards */
+    .act-cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .act-card {
+      text-align: left;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 14px;
+      min-height: 112px;
+      background: var(--bg-panel-2);
+    }
+
+    .act-card.is-current {
+      border-color: var(--accent-red);
+      background: rgba(255, 59, 31, 0.1);
+    }
+
+    .act-card .range {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-red);
+      letter-spacing: 0.1em;
+    }
+
+    .act-card .name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .act-card .stock {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--ink-hair);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--ink-hair);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 52px;
+      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--accent-red);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-body {
+      padding: 0 4px 18px;
+      color: var(--ink-dim);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 72ch;
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      top: calc(var(--hud-h) + 12px);
+      right: 16px;
+      z-index: 120;
+      background: var(--ink-bone);
+      color: #070708;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--ink-hair);
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+
+    .footer-brand strong {
+      color: var(--ink-bone);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-link {
+      color: var(--ink-bone);
+      text-decoration: none;
+      border: 1px solid var(--ink-hair);
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .footer-link:hover {
+      border-color: var(--accent-red);
+      background: rgba(255, 59, 31, 0.1);
+    }
+
+    .footer-link.is-coffee {
+      border-color: rgba(229, 169, 60, 0.5);
+      color: var(--accent-amber);
+    }
+
+    /* Responsive Rules (375px – 1440px) */
+    @media (max-width: 1080px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+      .act-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hud-stat.hide-tablet { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --hud-h: 56px;
+        --timeline-h: 64px;
+      }
+      .hud-top {
+        padding: 4px 10px;
+        gap: 6px;
+      }
+      .hud-telemetry {
+        display: none;
+      }
+      .hud-kicker {
+        font-size: 9px;
+      }
+      .hud-title {
+        font-size: 13px;
+      }
+      .hud-btn {
+        font-size: 10px;
+        padding: 0 8px;
+      }
+      .hud-btn .lbl-full {
+        display: none;
+      }
+      .sprocket-rail {
+        width: 14px;
+        opacity: 0.22;
+      }
+      .sprocket-hole {
+        width: 8px;
+        height: 12px;
+      }
+      .stage-meta.tl { left: calc(var(--matte-side) + 22px); font-size: 9px; }
+      .stage-meta.tr { right: calc(var(--matte-side) + 22px); font-size: 9px; }
+      .stage-meta.bl { left: calc(var(--matte-side) + 22px); font-size: 9px; }
+      .stage-meta.br { right: calc(var(--matte-side) + 22px); font-size: 9px; }
+      .act-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tl-label { min-width: 58px; font-size: 10px; }
+      .tl-cut-tags { display: none; }
+      .telemetry-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .hud-link { display: none; }
+      .tl-step-btns .tl-step-btn:first-child { display: none; }
+      .act-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Fixed Director HUD -->
+  <header class="hud-top" role="banner">
+    <div class="hud-brand">
+      <span class="rec-dot" id="recDot" aria-hidden="true"></span>
+      <div class="hud-title-wrap">
+        <span class="hud-kicker">004 // DAY 2 OF 100</span>
+        <span class="hud-title">FRAME 01–90</span>
+      </div>
+    </div>
+
+    <div class="hud-telemetry" aria-label="Live film-gate telemetry">
+      <div class="hud-stat is-tc">
+        <span class="lbl">TC</span>
+        <span class="val" id="hudTC">00:00:00:01</span>
+      </div>
+      <div class="hud-stat">
+        <span class="lbl">FRM</span>
+        <span class="val" id="hudFrame">01/90</span>
+      </div>
+      <div class="hud-stat hide-tablet">
+        <span class="lbl">VEL</span>
+        <span class="val" id="hudVel">0.00</span>
+      </div>
+      <div class="hud-stat hide-tablet">
+        <span class="lbl">MATTE</span>
+        <span class="val" id="hudMatte">2.39:1</span>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="btnPlay" aria-label="Play or pause 24fps reel">
+        <span id="playIcon">▶</span><span class="lbl-full" id="playLabel">PLAY</span>
+      </button>
+      <button type="button" class="hud-btn" id="btnAudio" aria-label="Toggle mechanical shutter audio">
+        <span id="audioIcon">🔇</span><span class="lbl-full">SFX</span>
+      </button>
+      <button type="button" class="hud-btn" id="btnMatteCycle" aria-label="Cycle aspect-ratio matte">
+        <span id="matteLabel">2.39:1</span>
+      </button>
+      <a class="hud-link" href="#console" aria-label="Jump to interactive console">CONSOLE</a>
+    </div>
+  </header>
+
+  <!-- Primary Scroll-Scrubbed 90-Frame Stage -->
+  <main>
+    <section class="reel-track" id="reelTrack" aria-label="90-frame scroll-scrubbed kinetic manifesto reel">
+      <div class="reel-sticky">
+        <div class="stage-shell" id="stageShell" data-stock="obsidian">
+
+          <!-- Subtle Film Grain & Scanlines -->
+          <div class="grain-layer" id="grainLayer" aria-hidden="true"></div>
+          <div class="scan-layer" aria-hidden="true"></div>
+
+          <!-- Ghost Oversized Frame Numeral -->
+          <div class="ghost-frame" id="ghostFrame" aria-hidden="true">01</div>
+
+          <!-- Left & Right 35mm Sprocket Rails -->
+          <div class="sprocket-rail left" id="sprocketLeft" aria-hidden="true"></div>
+          <div class="sprocket-rail right" id="sprocketRight" aria-hidden="true"></div>
+
+          <!-- Dynamic SVG Aperture & Shutter Mask -->
+          <svg class="aperture-svg" id="apertureSvg" viewBox="0 0 1200 700" preserveAspectRatio="none" role="img" aria-label="Animated SVG film-gate aperture mask synchronized to frames 01 through 90">
+            <title>Animated SVG film-gate aperture mask</title>
+            <defs>
+              <mask id="gateMask">
+                <rect x="0" y="0" width="1200" height="700" fill="white" />
+                <rect id="maskCutRect" x="60" y="45" width="1080" height="610" rx="0" fill="black" />
+                <circle id="maskIrisCircle" cx="600" cy="350" r="0" fill="black" />
+              </mask>
+            </defs>
+            <rect x="0" y="0" width="1200" height="700" fill="rgba(0,0,0,0.42)" mask="url(#gateMask)" />
+            <!-- Optical Reticle Ring -->
+            <g id="reticleGroup" opacity="0.22">
+              <circle cx="600" cy="350" r="210" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 10" />
+              <line x1="360" y1="350" x2="400" y2="350" stroke="currentColor" stroke-width="1" />
+              <line x1="800" y1="350" x2="840" y2="350" stroke="currentColor" stroke-width="1" />
+              <line x1="600" y1="110" x2="600" y2="150" stroke="currentColor" stroke-width="1" />
+              <line x1="600" y1="550" x2="600" y2="590" stroke="currentColor" stroke-width="1" />
+            </g>
+            <!-- Diagonal Guillotine Cut Line -->
+            <line id="cutSlashLine" x1="-100" y1="700" x2="1300" y2="0" stroke="#ff3b1f" stroke-width="2" opacity="0" />
+          </svg>
+
+          <!-- Leader Countdown Flash (Frames 01-03) -->
+          <div class="leader-flash" id="leaderFlash" aria-hidden="true">
+            <div class="leader-ring" id="leaderNumber">3</div>
+          </div>
+
+          <!-- Poster Typography Plane -->
+          <div class="poster-plane" id="posterPlane">
+            <div class="act-eyebrow" id="actEyebrow">ACT I · FRM 01–18 · IGNITION</div>
+            <div class="manifesto-headline-wrap" id="headlineWrap">
+              <h1 class="manifesto-headline" id="manifestoHeadline">MOTION IS NOT DECORATION.</h1>
+            </div>
+            <p class="manifesto-sub" id="manifestoSub">
+              Every frame is a deliberate cut. Scroll to scrub the 24fps film gate from Frame 01 to Frame 90, or press Play for exact mechanical playback.
+            </p>
+            <div class="velocity-strip" id="velocityStrip" aria-hidden="true"></div>
+          </div>
+
+          <!-- Stage Corner Registration Meta -->
+          <div class="stage-meta tl">
+            <span class="stage-pill" id="metaAct">ACT 01</span>
+            <span id="metaStock">OBSIDIAN</span>
+          </div>
+          <div class="stage-meta tr">
+            <span id="metaShutter">180° · 1/48s</span>
+            <span class="stage-pill" id="metaFps">24 FPS</span>
+          </div>
+          <div class="stage-meta bl">
+            <span class="stage-pill" id="metaTC">00:00:00:01</span>
+            <span id="metaCut">CUT 01/05</span>
+          </div>
+          <div class="stage-meta br">
+            <span id="metaProgress">01%</span>
+            <span class="stage-pill" id="metaMatte">2.39:1</span>
+          </div>
+
+          <!-- Optical Crosshair -->
+          <div class="crosshair-layer" id="crosshairLayer" aria-hidden="true">
+            <div class="crosshair-mark"></div>
+          </div>
+
+          <!-- Action / Title Safe Guides -->
+          <div class="guides-layer" id="guidesLayer" aria-hidden="true">
+            <div class="guide-box action"></div>
+            <div class="guide-box title"></div>
+            <span class="guide-corner tl"></span>
+            <span class="guide-corner tr"></span>
+            <span class="guide-corner bl"></span>
+            <span class="guide-corner br"></span>
+          </div>
+
+          <!-- Scroll Hint -->
+          <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+            <span>↓ SCROLL TO SCRUB 90 FRAMES</span>
+          </div>
+
+          <!-- Aspect-Ratio Matte Bars -->
+          <div class="matte-bar top" aria-hidden="true"></div>
+          <div class="matte-bar bottom" aria-hidden="true"></div>
+          <div class="matte-bar left" aria-hidden="true"></div>
+          <div class="matte-bar right" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Motion-Edit Control Console -->
+    <section class="studio-wrap" id="console" aria-label="Interactive motion-edit control console">
+      <div class="studio-container">
+
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Editorial Desk // Client-Side Suite</div>
+            <h2 class="section-title">Cut Console &amp; Poster Lab</h2>
+          </div>
+          <p class="section-desc">
+            Inspect telemetry, switch aspect-ratio mattes, customize manifesto copy per act, synthesize 24fps shutter clicks, export any frame as a 1920×1080 PNG, or copy the CMX-style EDL.
+          </p>
+        </div>
+
+        <!-- 5-Act Cut Jump Strip -->
+        <div class="act-cards" id="actCards" role="group" aria-label="Jump to manifesto act"></div>
+
+        <!-- Bento Controls Grid -->
+        <div class="console-grid">
+
+          <!-- Transport & Aspect Controls -->
+          <div class="panel span-8">
+            <div class="panel-head">
+              <h3 class="panel-title">01. Transport, Shutter &amp; Aspect Mattes</h3>
+              <span class="panel-tag">Real-Time State</span>
+            </div>
+
+            <div class="field">
+              <label>Transport &amp; Frame Rate</label>
+              <div class="btn-row">
+                <button type="button" class="btn-sm btn-primary" id="ctrlPlay">▶ Play Reel</button>
+                <button type="button" class="btn-sm" id="ctrlPrev">−1F</button>
+                <button type="button" class="btn-sm" id="ctrlNext">+1F</button>
+                <button type="button" class="btn-sm" id="ctrlReset">Reset 01</button>
+                <button type="button" class="btn-sm is-active" id="ctrlLoop">Loop: ON</button>
+                <button type="button" class="btn-sm" data-fps="12">12fps</button>
+                <button type="button" class="btn-sm is-active" data-fps="24">24fps</button>
+                <button type="button" class="btn-sm" data-fps="48">48fps</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Aspect-Ratio Matte</label>
+              <div class="btn-row" id="matteButtons">
+                <button type="button" class="btn-sm is-active" data-matte="2.39:1">2.39:1 Scope</button>
+                <button type="button" class="btn-sm" data-matte="1.85:1">1.85:1 Academy</button>
+                <button type="button" class="btn-sm" data-matte="16:9">16:9 HD</button>
+                <button type="button" class="btn-sm" data-matte="4:3">4:3 Classic</button>
+                <button type="button" class="btn-sm" data-matte="1:1">1:1 Square</button>
+                <button type="button" class="btn-sm" data-matte="OPEN">Open Gate</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Shutter Angle &amp; Lab Overlays</label>
+              <div class="btn-row">
+                <button type="button" class="btn-sm" data-shutter="90">90° Crisp</button>
+                <button type="button" class="btn-sm is-active" data-shutter="180">180° Cinema</button>
+                <button type="button" class="btn-sm" data-shutter="270">270° Drag</button>
+                <button type="button" class="btn-sm is-active" id="togGuides">Safe Guides</button>
+                <button type="button" class="btn-sm is-active" id="togCross">Crosshair</button>
+                <button type="button" class="btn-sm is-active" id="togGrain">Film Grain</button>
+                <button type="button" class="btn-sm" id="togInvert">Invert</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Export &amp; Sound</label>
+              <div class="btn-row">
+                <button type="button" class="btn-sm btn-primary" id="btnExportPng">Export Frame PNG (1920×1080)</button>
+                <button type="button" class="btn-sm" id="btnScrollTop">Return to Stage ↑</button>
+                <button type="button" class="btn-sm" id="ctrlAudio">Shutter Audio: OFF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Telemetry Panel -->
+          <div class="panel span-4">
+            <div class="panel-head">
+              <h3 class="panel-title">02. Live Gate Telemetry</h3>
+              <span class="panel-tag">SMPTE 24</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="tel-cell"><span class="k">Timecode</span><span class="v is-red" id="telTC">00:00:00:01</span></div>
+              <div class="tel-cell"><span class="k">Frame Index</span><span class="v" id="telFrame">01 / 90</span></div>
+              <div class="tel-cell"><span class="k">Scroll Velocity</span><span class="v" id="telVel">0.00 px/f</span></div>
+              <div class="tel-cell"><span class="k">Shutter Exposure</span><span class="v" id="telShutter">1/48s</span></div>
+              <div class="tel-cell"><span class="k">Active Act</span><span class="v" id="telAct">01 · Ignition</span></div>
+              <div class="tel-cell"><span class="k">Engine State</span><span class="v" id="telEngine">SCRUB READY</span></div>
+            </div>
+          </div>
+
+          <!-- Live Manifesto Copy & Stock Editor -->
+          <div class="panel span-6">
+            <div class="panel-head">
+              <h3 class="panel-title">03. Live Act Copy &amp; Stock Editor</h3>
+              <span class="panel-tag">Instant Update</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="editActSelect">Select Act to Edit</label>
+                <select id="editActSelect">
+                  <option value="0">Act I (Frames 01–18) — Ignition</option>
+                  <option value="1">Act II (Frames 19–36) — Rhythm</option>
+                  <option value="2">Act III (Frames 37–54) — Tension</option>
+                  <option value="3">Act IV (Frames 55–72) — Velocity</option>
+                  <option value="4">Act V (Frames 73–90) — Resolve</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="editHeadline">Act Headline (Uppercased Kinetic Display)</label>
+                <input type="text" id="editHeadline" maxlength="64" value="MOTION IS NOT DECORATION." />
+              </div>
+              <div class="field">
+                <label for="editSub">Act Subhead / Director Note</label>
+                <textarea id="editSub" maxlength="200">Every frame is a deliberate cut. Scroll to scrub the 24fps film gate from Frame 01 to Frame 90, or press Play for exact mechanical playback.</textarea>
+              </div>
+              <div class="field">
+                <label for="editStock">Film Stock Grade</label>
+                <select id="editStock">
+                  <option value="obsidian">Obsidian Lab (#070708 / Bone)</option>
+                  <option value="bone">Archival Bone (#F2EFE9 / Ink)</option>
+                  <option value="vermilion">Signal Vermilion (#FF3B1F / Ink)</option>
+                  <option value="tungsten">Tungsten Warm (#141210 / Amber)</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-sm btn-primary" id="btnApplyCopy">Apply &amp; Preview Act</button>
+                <button type="button" class="btn-sm" id="btnRestoreCopy">Restore Defaults</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMX-Style EDL Cut List -->
+          <div class="panel span-6">
+            <div class="panel-head">
+              <h3 class="panel-title">04. Generated EDL Cut List</h3>
+              <span class="panel-tag">CMX 3600 Style</span>
+            </div>
+            <pre class="edl-box" id="edlOutput" aria-label="Generated Edit Decision List"></pre>
+            <div class="btn-row">
+              <button type="button" class="btn-sm btn-primary" id="btnCopyEdl">Copy EDL</button>
+              <button type="button" class="btn-sm" id="btnDownloadEdl">Download .EDL</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Editorial FAQ -->
+        <section aria-labelledby="faqHeading">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Technical Notes</div>
+              <h2 class="section-title" id="faqHeading">FAQ &amp; Mechanics</h2>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>How does the 24fps scroll-scrubbed film-gate work?</summary>
+              <div class="faq-body">
+                Scroll progress across the 520vh reel track maps deterministically to integer frames 01 through 90 via GSAP ScrollTrigger (with a native scroll listener fallback). Each frame boundary updates the SMPTE timecode, drives the SplitType character transforms and SVG aperture mask, and triggers an optional WebAudio shutter tick.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Does Frame 01–90 require a backend or paywall?</summary>
+              <div class="faq-body">
+                No. Every interactive feature — scroll scrubbing, 12/24/48fps playback, WebAudio mechanical shutter synthesis, copy/stock customization, EDL generation, and 1920×1080 PNG snapshot export — runs 100% locally in your browser with zero paywalls.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How does the 1920×1080 PNG poster export work?</summary>
+              <div class="faq-body">
+                Clicking Export Frame PNG paints an offscreen HD canvas replicating the active frame's film stock palette, matte bars, registration guides, oversized ghost frame numeral, SMPTE timecode stamp, and customized kinetic headline, then downloads a clean PNG immediately.
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Required Footer -->
+        <footer class="site-footer" role="contentinfo">
+          <div class="footer-brand">
+            <strong>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</strong>
+            <div style="margin-top:6px;font-size:11px;opacity:0.8;">
+              Project #004 — Frame 01–90: Kinetic Manifesto · Day 2 of 100 Websites in 30 Days: AI Autopilot Edition
+            </div>
+          </div>
+          <div class="footer-links">
+            <a class="footer-link" href="https://www.nealfrazier.tech/autopilot-100" target="_blank" rel="noopener noreferrer">Autopilot 100</a>
+            <a class="footer-link" href="https://x.com/nealfraziertech" target="_blank" rel="noopener noreferrer">@nealfraziertech</a>
+            <a class="footer-link is-coffee" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+            <button type="button" class="footer-link" id="btnCopySol" aria-label="Copy Solana tip address">SOL Tip</button>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom 90-Frame Film-Gate Shutter Tick Timeline -->
+  <nav class="timeline-dock" aria-label="90-frame film-gate shutter timeline">
+    <div class="tl-label">
+      <strong id="tlFrameText">F01</strong> / 90
+    </div>
+    <div class="tl-track-wrap" id="tlScrubber" role="slider" tabindex="0" aria-label="Scrub frame 1 to 90" aria-valuemin="1" aria-valuemax="90" aria-valuenow="1">
+      <div class="tl-cut-tags" aria-hidden="true">
+        <span>01 IGNITION</span>
+        <span>19 RHYTHM</span>
+        <span>37 TENSION</span>
+        <span>55 VELOCITY</span>
+        <span>73 RESOLVE</span>
+        <span>90</span>
+      </div>
+      <div class="tl-ticks" id="tlTicks"></div>
+      <div class="tl-playhead" id="tlPlayhead" style="left:0%"></div>
+    </div>
+    <div class="tl-step-btns">
+      <button type="button" class="tl-step-btn" id="tlPrev" aria-label="Previous frame">‹</button>
+      <button type="button" class="tl-step-btn" id="tlNext" aria-label="Next frame">›</button>
+    </div>
+  </nav>
+
+  <!-- Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TOTAL_FRAMES = 90;
+      const SOL_ADDRESS = 'GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK';
+      const MATTE_PRESETS = [
+        { key: '2.39:1', label: '2.39:1', top: '12%', side: '0%' },
+        { key: '1.85:1', label: '1.85:1', top: '6.5%', side: '0%' },
+        { key: '16:9', label: '16:9', top: '2%', side: '0%' },
+        { key: '4:3', label: '4:3', top: '0%', side: '11%' },
+        { key: '1:1', label: '1:1', top: '0%', side: '20%' },
+        { key: 'OPEN', label: 'OPEN', top: '0%', side: '0%' }
+      ];
+
+      const DEFAULT_ACTS = [
+        {
+          id: 0,
+          code: 'ACT I',
+          short: 'Ignition',
+          start: 1,
+          end: 18,
+          stock: 'obsidian',
+          headline: 'MOTION IS NOT DECORATION.',
+          sub: 'Every frame is a deliberate cut. Scroll to scrub the 24fps film gate from Frame 01 to Frame 90, or press Play for exact mechanical playback.'
+        },
+        {
+          id: 1,
+          code: 'ACT II',
+          short: 'Rhythm',
+          start: 19,
+          end: 36,
+          stock: 'bone',
+          headline: 'EVERY SCROLL IS A SPLICE.',
+          sub: 'Velocity shapes the shutter. Polarity flips cleanly on frame 19 like a negative splice pulled straight out of the darkroom.'
+        },
+        {
+          id: 2,
+          code: 'ACT III',
+          short: 'Tension',
+          start: 37,
+          end: 54,
+          stock: 'tungsten',
+          headline: 'HOLD THE FRAME. BREAK THE GRID.',
+          sub: 'Diagonal aperture cuts carve the poster into brutalist planes while the optical reticle tracks angular scroll momentum.'
+        },
+        {
+          id: 3,
+          code: 'ACT IV',
+          short: 'Velocity',
+          start: 55,
+          end: 72,
+          stock: 'vermilion',
+          headline: 'CUT ON ACTION. ZERO FILLER.',
+          sub: 'Signal vermilion floods the gate. Characters shear with real scroll velocity, turning static typography into a kinetic title card.'
+        },
+        {
+          id: 4,
+          code: 'ACT V',
+          short: 'Resolve',
+          start: 73,
+          end: 90,
+          stock: 'obsidian',
+          headline: 'END OF REEL. BUILD NEXT.',
+          sub: 'The circular iris closes toward the optical center. Export this exact frame as a 1920×1080 PNG or copy the CMX-style EDL below.'
+        }
+      ];
+
+      const state = {
+        acts: DEFAULT_ACTS.map((a) => ({ ...a })),
+        frame: 1,
+        progress: 0,
+        lastScrollY: window.scrollY || 0,
+        lastTime: performance.now(),
+        velocity: 0,
+        playing: false,
+        loop: true,
+        fps: 24,
+        shutterAngle: 180,
+        matteIndex: 0,
+        guides: true,
+        crosshair: true,
+        grain: true,
+        invert: false,
+        audioOn: false,
+        playTimer: null,
+        engineMode: 'NATIVE SCRUB'
+      };
+
+      // DOM refs
+      const el = {
+        reelTrack: document.getElementById('reelTrack'),
+        stageShell: document.getElementById('stageShell'),
+        recDot: document.getElementById('recDot'),
+        hudTC: document.getElementById('hudTC'),
+        hudFrame: document.getElementById('hudFrame'),
+        hudVel: document.getElementById('hudVel'),
+        hudMatte: document.getElementById('hudMatte'),
+        btnPlay: document.getElementById('btnPlay'),
+        playIcon: document.getElementById('playIcon'),
+        playLabel: document.getElementById('playLabel'),
+        btnAudio: document.getElementById('btnAudio'),
+        audioIcon: document.getElementById('audioIcon'),
+        btnMatteCycle: document.getElementById('btnMatteCycle'),
+        matteLabel: document.getElementById('matteLabel'),
+        ghostFrame: document.getElementById('ghostFrame'),
+        grainLayer: document.getElementById('grainLayer'),
+        guidesLayer: document.getElementById('guidesLayer'),
+        crosshairLayer: document.getElementById('crosshairLayer'),
+        maskCutRect: document.getElementById('maskCutRect'),
+        maskIrisCircle: document.getElementById('maskIrisCircle'),
+        reticleGroup: document.getElementById('reticleGroup'),
+        cutSlashLine: document.getElementById('cutSlashLine'),
+        leaderFlash: document.getElementById('leaderFlash'),
+        leaderNumber: document.getElementById('leaderNumber'),
+        posterPlane: document.getElementById('posterPlane'),
+        actEyebrow: document.getElementById('actEyebrow'),
+        headline: document.getElementById('manifestoHeadline'),
+        sub: document.getElementById('manifestoSub'),
+        velocityStrip: document.getElementById('velocityStrip'),
+        scrollCue: document.getElementById('scrollCue'),
+        metaAct: document.getElementById('metaAct'),
+        metaStock: document.getElementById('metaStock'),
+        metaShutter: document.getElementById('metaShutter'),
+        metaFps: document.getElementById('metaFps'),
+        metaTC: document.getElementById('metaTC'),
+        metaCut: document.getElementById('metaCut'),
+        metaProgress: document.getElementById('metaProgress'),
+        metaMatte: document.getElementById('metaMatte'),
+        tlFrameText: document.getElementById('tlFrameText'),
+        tlScrubber: document.getElementById('tlScrubber'),
+        tlTicks: document.getElementById('tlTicks'),
+        tlPlayhead: document.getElementById('tlPlayhead'),
+        tlPrev: document.getElementById('tlPrev'),
+        tlNext: document.getElementById('tlNext'),
+        actCards: document.getElementById('actCards'),
+        ctrlPlay: document.getElementById('ctrlPlay'),
+        ctrlPrev: document.getElementById('ctrlPrev'),
+        ctrlNext: document.getElementById('ctrlNext'),
+        ctrlReset: document.getElementById('ctrlReset'),
+        ctrlLoop: document.getElementById('ctrlLoop'),
+        ctrlAudio: document.getElementById('ctrlAudio'),
+        togGuides: document.getElementById('togGuides'),
+        togCross: document.getElementById('togCross'),
+        togGrain: document.getElementById('togGrain'),
+        togInvert: document.getElementById('togInvert'),
+        btnExportPng: document.getElementById('btnExportPng'),
+        btnScrollTop: document.getElementById('btnScrollTop'),
+        telTC: document.getElementById('telTC'),
+        telFrame: document.getElementById('telFrame'),
+        telVel: document.getElementById('telVel'),
+        telShutter: document.getElementById('telShutter'),
+        telAct: document.getElementById('telAct'),
+        telEngine: document.getElementById('telEngine'),
+        editActSelect: document.getElementById('editActSelect'),
+        editHeadline: document.getElementById('editHeadline'),
+        editSub: document.getElementById('editSub'),
+        editStock: document.getElementById('editStock'),
+        btnApplyCopy: document.getElementById('btnApplyCopy'),
+        btnRestoreCopy: document.getElementById('btnRestoreCopy'),
+        edlOutput: document.getElementById('edlOutput'),
+        btnCopyEdl: document.getElementById('btnCopyEdl'),
+        btnDownloadEdl: document.getElementById('btnDownloadEdl'),
+        btnCopySol: document.getElementById('btnCopySol'),
+        toast: document.getElementById('toast')
+      };
+
+      // Audio Engine (zero-dependency WebAudio film-gate shutter click)
+      let audioCtx = null;
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playShutterTick(isCutBoundary) {
+        if (!state.audioOn) return;
+        ensureAudioCtx();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isCutBoundary ? 'triangle' : 'square';
+        osc.frequency.setValueAtTime(isCutBoundary ? 160 : 920, now);
+        osc.frequency.exponentialRampToValueAtTime(isCutBoundary ? 52 : 210, now + (isCutBoundary ? 0.055 : 0.018));
+
+        gain.gain.setValueAtTime(isCutBoundary ? 0.14 : 0.032, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (isCutBoundary ? 0.065 : 0.022));
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + (isCutBoundary ? 0.07 : 0.024));
+      }
+
+      // Helpers
+      function pad2(n) {
+        return String(Math.floor(Math.max(0, n))).padStart(2, '0');
+      }
+
+      function formatTimecode(frame) {
+        const f = Math.max(0, frame - 1);
+        const fps = 24;
+        const frames = f % fps;
+        const totalSec = Math.floor(f / fps);
+        const secs = totalSec % 60;
+        const mins = Math.floor(totalSec / 60) % 60;
+        return `00:${pad2(mins)}:${pad2(secs)}:${pad2(frames + 1)}`;
+      }
+
+      function getActForFrame(frame) {
+        return state.acts.find((a) => frame >= a.start && frame <= a.end) || state.acts[0];
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('is-visible'), 2200);
+      }
+
+      // Build static procedural DOM elements (sprockets, 90 timeline ticks, velocity bars, act cards)
+      function initChrome() {
+        const left = document.getElementById('sprocketLeft');
+        const right = document.getElementById('sprocketRight');
+        for (let i = 0; i < 16; i++) {
+          const h1 = document.createElement('div');
+          h1.className = 'sprocket-hole';
+          left.appendChild(h1);
+          const h2 = document.createElement('div');
+          h2.className = 'sprocket-hole';
+          right.appendChild(h2);
+        }
+
+        const cutStarts = new Set([1, 19, 37, 55, 73, 90]);
+        for (let f = 1; f <= TOTAL_FRAMES; f++) {
+          const t = document.createElement('span');
+          t.className = 'tl-tick';
+          if (cutStarts.has(f)) t.classList.add('is-cut');
+          else if (f % 6 === 0) t.classList.add('is-major');
+          t.dataset.frame = String(f);
+          el.tlTicks.appendChild(t);
+        }
+
+        for (let i = 0; i < 18; i++) {
+          const bar = document.createElement('span');
+          bar.className = 'v-bar';
+          el.velocityStrip.appendChild(bar);
+        }
+
+        renderActCards();
+      }
+
+      function renderActCards() {
+        el.actCards.innerHTML = '';
+        state.acts.forEach((act) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'act-card';
+          btn.dataset.actId = String(act.id);
+          btn.innerHTML = `
+            <span class="range">FRM ${pad2(act.start)}–${pad2(act.end)}</span>
+            <span class="name">${act.code}: ${act.short}</span>
+            <span class="stock">${act.stock} stock</span>
+          `;
+          btn.addEventListener('click', () => jumpToFrame(act.start, true));
+          el.actCards.appendChild(btn);
+        });
+      }
+
+      // SplitType wrapper with reliable built-in character-splitter fallback
+      let currentRenderedActId = -1;
+      let charNodes = [];
+      function setActHeadlineText(text) {
+        el.headline.textContent = text.toUpperCase();
+        charNodes = [];
+        try {
+          if (window.SplitType) {
+            const split = new window.SplitType(el.headline, { types: 'words,chars' });
+            charNodes = split.chars || [];
+          } else {
+            throw new Error('fallback');
+          }
+        } catch {
+          el.headline.innerHTML = '';
+          const words = text.toUpperCase().split(' ');
+          words.forEach((word, wIdx) => {
+            const wSpan = document.createElement('span');
+            wSpan.style.display = 'inline-block';
+            wSpan.style.whiteSpace = 'nowrap';
+            for (const ch of word) {
+              const c = document.createElement('span');
+              c.className = 'st-char';
+              c.textContent = ch;
+              wSpan.appendChild(c);
+              charNodes.push(c);
+            }
+            el.headline.appendChild(wSpan);
+            if (wIdx < words.length - 1) {
+              el.headline.appendChild(document.createTextNode(' '));
+            }
+          });
+        }
+      }
+
+      function applyActContent(act, forceSplit) {
+        if (currentRenderedActId === act.id && !forceSplit) return;
+        currentRenderedActId = act.id;
+        el.stageShell.setAttribute('data-stock', act.stock);
+        el.actEyebrow.textContent = `${act.code} · FRM ${pad2(act.start)}–${pad2(act.end)} · ${act.short.toUpperCase()}`;
+        setActHeadlineText(act.headline);
+        el.sub.textContent = act.sub;
+        el.metaAct.textContent = `ACT 0${act.id + 1}`;
+        el.metaStock.textContent = act.stock.toUpperCase();
+        el.metaCut.textContent = `CUT 0${act.id + 1}/05`;
+        el.telAct.textContent = `0${act.id + 1} · ${act.short}`;
+
+        document.querySelectorAll('.act-card').forEach((card) => {
+          card.classList.toggle('is-current', Number(card.dataset.actId) === act.id);
+        });
+      }
+
+      // Apply exact matte preset
+      function applyMatte(index) {
+        state.matteIndex = (index + MATTE_PRESETS.length) % MATTE_PRESETS.length;
+        const m = MATTE_PRESETS[state.matteIndex];
+        document.documentElement.style.setProperty('--matte-top', m.top);
+        document.documentElement.style.setProperty('--matte-side', m.side);
+        el.hudMatte.textContent = m.label;
+        el.matteLabel.textContent = m.label;
+        el.metaMatte.textContent = m.label;
+        document.querySelectorAll('#matteButtons [data-matte]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.matte === m.key);
+        });
+      }
+
+      // Render a specific frame (1..90)
+      function renderFrame(frameNum, fromScroll) {
+        const clamped = Math.max(1, Math.min(TOTAL_FRAMES, Math.round(frameNum)));
+        const changed = clamped !== state.frame;
+        const prevAct = getActForFrame(state.frame);
+        state.frame = clamped;
+        const act = getActForFrame(clamped);
+        const progress = (clamped - 1) / (TOTAL_FRAMES - 1);
+        state.progress = progress;
+
+        // Trigger WebAudio shutter click on discrete frame changes
+        if (changed) {
+          const isCut = act.id !== prevAct.id || clamped === 1 || clamped === 90;
+          playShutterTick(isCut);
+        }
+
+        // Update text & stock if act changed
+        applyActContent(act, false);
+
+        // Local progress inside current 18-frame act
+        const actLocal = (clamped - act.start) / Math.max(1, act.end - act.start);
+
+        // Timecode & telemetry
+        const tc = formatTimecode(clamped);
+        const fStr = pad2(clamped);
+        el.hudTC.textContent = tc;
+        el.hudFrame.textContent = `${fStr}/${TOTAL_FRAMES}`;
+        el.metaTC.textContent = tc;
+        el.metaProgress.textContent = `${pad2(Math.round(progress * 100))}%`;
+        el.ghostFrame.textContent = fStr;
+        el.tlFrameText.textContent = `F${fStr}`;
+        el.tlPlayhead.style.left = `${progress * 100}%`;
+        el.tlScrubber.setAttribute('aria-valuenow', String(clamped));
+        el.telTC.textContent = tc;
+        el.telFrame.textContent = `${fStr} / ${TOTAL_FRAMES}`;
+        el.scrollCue.classList.toggle('is-hidden', clamped > 4);
+
+        // Passed timeline ticks
+        const ticks = el.tlTicks.children;
+        for (let i = 0; i < ticks.length; i++) {
+          ticks[i].classList.toggle('is-passed', i + 1 <= clamped);
+        }
+
+        // Leader countdown flash on Frames 01-03
+        if (clamped <= 3) {
+          el.leaderFlash.style.opacity = clamped === 1 ? '0.92' : clamped === 2 ? '0.6' : '0.28';
+          el.leaderNumber.textContent = String(4 - clamped);
+        } else {
+          el.leaderFlash.style.opacity = '0';
+        }
+
+        // SVG Aperture & Guillotine Mask Animation per Act
+        const padX = act.id === 0 ? Math.max(20, 260 - actLocal * 240)
+          : act.id === 1 ? 50 + Math.sin(actLocal * Math.PI) * 70
+          : act.id === 2 ? 90 - Math.sin(actLocal * Math.PI) * 60
+          : act.id === 3 ? 22
+          : Math.min(480, 40 + actLocal * 240);
+        const padY = act.id === 0 ? Math.max(20, 170 - actLocal * 150)
+          : act.id === 4 ? Math.min(260, 40 + actLocal * 120)
+          : 34;
+
+        el.maskCutRect.setAttribute('x', String(padX));
+        el.maskCutRect.setAttribute('y', String(padY));
+        el.maskCutRect.setAttribute('width', String(Math.max(40, 1200 - padX * 2)));
+        el.maskCutRect.setAttribute('height', String(Math.max(40, 700 - padY * 2)));
+
+        // Iris circle in Act V
+        const irisR = act.id === 4 ? Math.max(0, 440 - actLocal * 310) : 0;
+        el.maskIrisCircle.setAttribute('r', String(irisR));
+
+        // Optical Reticle rotation
+        const rot = progress * 360 + act.id * 22;
+        el.reticleGroup.setAttribute('transform', `rotate(${rot.toFixed(1)} 600 350)`);
+
+        // Diagonal guillotine cut line in Act III
+        if (act.id === 2) {
+          el.cutSlashLine.setAttribute('opacity', String((0.25 + Math.sin(actLocal * Math.PI) * 0.65).toFixed(2)));
+          const offset = (actLocal - 0.5) * 420;
+          el.cutSlashLine.setAttribute('y1', String(700 + offset));
+          el.cutSlashLine.setAttribute('y2', String(offset));
+        } else {
+          el.cutSlashLine.setAttribute('opacity', '0');
+        }
+
+        // Character-level SplitType kinetic motion + velocity shear
+        const absVel = Math.min(18, Math.abs(state.velocity));
+        const skew = Math.max(-14, Math.min(14, state.velocity * 0.45));
+        const blurFactor = state.shutterAngle === 270 ? absVel * 0.14 : state.shutterAngle === 180 ? absVel * 0.06 : 0;
+        el.posterPlane.style.transform = `skewX(${skew.toFixed(2)}deg) translateY(${((actLocal - 0.5) * -14).toFixed(1)}px)`;
+        el.posterPlane.style.filter = blurFactor > 0.35 ? `blur(${blurFactor.toFixed(2)}px)` : 'none';
+        el.ghostFrame.style.transform = `scale(${(1 + actLocal * 0.12).toFixed(3)}) rotate(${((actLocal - 0.5) * 4).toFixed(2)}deg)`;
+
+        for (let i = 0; i < charNodes.length; i++) {
+          const ch = charNodes[i];
+          const wave = Math.sin(actLocal * Math.PI * 1.4 - i * 0.22);
+          const enter = Math.min(1, actLocal * 2.4 + 0.35);
+          const yOff = act.id === 0 ? (1 - enter) * 32 + wave * 4 : wave * (4 + absVel * 0.35);
+          const opacity = Math.max(0.28, enter);
+          ch.style.transform = `translateY(${yOff.toFixed(1)}px)`;
+          ch.style.opacity = String(opacity.toFixed(2));
+        }
+
+        // Velocity equalizer bars
+        const bars = el.velocityStrip.children;
+        for (let i = 0; i < bars.length; i++) {
+          const phase = Math.abs(Math.sin(clamped * 0.35 + i * 0.55));
+          const h = 4 + phase * (10 + absVel * 1.1);
+          bars[i].style.height = `${Math.min(28, h).toFixed(1)}px`;
+          bars[i].style.opacity = String((0.35 + phase * 0.65).toFixed(2));
+        }
+
+        if (!fromScroll) {
+          el.telVel.textContent = `${state.velocity.toFixed(2)} px/f`;
+          el.hudVel.textContent = state.velocity.toFixed(2);
+        }
+      }
+
+      // Convert frame (1..90) to exact document scrollY inside .reel-track
+      function getScrollYForFrame(frameNum) {
+        const trackTop = el.reelTrack.offsetTop;
+        const maxScroll = Math.max(1, el.reelTrack.offsetHeight - window.innerHeight);
+        const pct = (Math.max(1, Math.min(TOTAL_FRAMES, frameNum)) - 1) / (TOTAL_FRAMES - 1);
+        return trackTop + pct * maxScroll;
+      }
+
+      function jumpToFrame(frameNum, scrollIntoStage) {
+        const target = Math.max(1, Math.min(TOTAL_FRAMES, Math.round(frameNum)));
+        renderFrame(target, false);
+        if (scrollIntoStage) {
+          window.scrollTo({ top: getScrollYForFrame(target), behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: getScrollYForFrame(target), behavior: 'auto' });
+        }
+      }
+
+      // Playback Loop (exact fps timing)
+      function stopPlayback() {
+        state.playing = false;
+        if (state.playTimer) {
+          clearInterval(state.playTimer);
+          state.playTimer = null;
+        }
+        el.recDot.classList.remove('is-playing');
+        el.playIcon.textContent = '▶';
+        el.playLabel.textContent = 'PLAY';
+        el.ctrlPlay.textContent = '▶ Play Reel';
+        el.telEngine.textContent = state.engineMode;
+      }
+
+      function startPlayback() {
+        stopPlayback();
+        state.playing = true;
+        el.recDot.classList.add('is-playing');
+        el.playIcon.textContent = '❚❚';
+        el.playLabel.textContent = 'PAUSE';
+        el.ctrlPlay.textContent = '❚❚ Pause Reel';
+        el.telEngine.textContent = `PLAY ${state.fps}FPS`;
+        const intervalMs = 1000 / state.fps;
+        state.playTimer = setInterval(() => {
+          let next = state.frame + 1;
+          if (next > TOTAL_FRAMES) {
+            if (state.loop) next = 1;
+            else {
+              stopPlayback();
+              return;
+            }
+          }
+          state.velocity = state.fps * 0.14;
+          renderFrame(next, false);
+        }, intervalMs);
+      }
+
+      function togglePlayback() {
+        if (state.playing) stopPlayback();
+        else startPlayback();
+      }
+
+      // Velocity decay loop
+      function updateVelocity(newScrollY) {
+        const now = performance.now();
+        const dt = Math.max(8, now - state.lastTime);
+        const dy = newScrollY - state.lastScrollY;
+        const instant = (dy / dt) * 16.67;
+        state.velocity = state.velocity * 0.55 + instant * 0.45;
+        state.lastScrollY = newScrollY;
+        state.lastTime = now;
+        el.hudVel.textContent = Math.abs(state.velocity).toFixed(2);
+        el.telVel.textContent = `${Math.abs(state.velocity).toFixed(2)} px/f`;
+      }
+
+      function handleNativeScroll() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        updateVelocity(y);
+        if (state.playing) return;
+        const trackTop = el.reelTrack.offsetTop;
+        const maxScroll = Math.max(1, el.reelTrack.offsetHeight - window.innerHeight);
+        if (y <= trackTop + maxScroll + 120) {
+          const pct = Math.max(0, Math.min(1, (y - trackTop) / maxScroll));
+          const frame = Math.round(pct * (TOTAL_FRAMES - 1)) + 1;
+          renderFrame(frame, true);
+        }
+      }
+
+      // Initialize GSAP ScrollTrigger when deferred scripts load
+      function setupScrollEngine() {
+        if (window.gsap && window.ScrollTrigger) {
+          window.gsap.registerPlugin(window.ScrollTrigger);
+          state.engineMode = 'GSAP + ST';
+          el.telEngine.textContent = state.engineMode;
+          window.ScrollTrigger.create({
+            trigger: el.reelTrack,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.12,
+            onUpdate: (self) => {
+              if (state.playing) return;
+              updateVelocity(window.scrollY || 0);
+              const f = Math.round(self.progress * (TOTAL_FRAMES - 1)) + 1;
+              renderFrame(f, true);
+            }
+          });
+          // Re-split current act with SplitType once loaded
+          applyActContent(getActForFrame(state.frame), true);
+        } else {
+          state.engineMode = 'NATIVE SCRUB';
+          el.telEngine.textContent = state.engineMode;
+          window.addEventListener('scroll', handleNativeScroll, { passive: true });
+        }
+      }
+
+      // Generate CMX-3600 style EDL
+      function generateEDL() {
+        const lines = [
+          'TITLE: FRAME_01_90_KINETIC_MANIFESTO',
+          'FCM: NON-DROP FRAME',
+          '* PROJECT: #004 // DAY 2 OF 100 WEBSITES IN 30 DAYS',
+          `* MATTE: ${MATTE_PRESETS[state.matteIndex].label} | SHUTTER: ${state.shutterAngle}DEG | FPS: ${state.fps}`,
+          ''
+        ];
+        state.acts.forEach((act, idx) => {
+          const srcIn = formatTimecode(act.start);
+          const srcOut = formatTimecode(act.end + 1);
+          lines.push(
+            `${String(idx + 1).padStart(3, '0')}  REEL04   V     C        ${srcIn} ${srcOut} ${srcIn} ${srcOut}`,
+            `* FROM CLIP NAME: ${act.code.replace(' ', '_')}_${act.short.toUpperCase()}.MOV`,
+            `* GRADE: ${act.stock.toUpperCase()} | TITLE: "${act.headline}"`,
+            ''
+          );
+        });
+        return lines.join('\n');
+      }
+
+      function refreshEDL() {
+        el.edlOutput.textContent = generateEDL();
+      }
+
+      // Live 1920x1080 PNG Poster Snapshot via Offscreen Canvas
+      function exportFramePng() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1920;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        const act = getActForFrame(state.frame);
+
+        const palettes = {
+          obsidian: { bg: '#070708', ink: '#f2efe9', accent: '#ff3b1f', muted: 'rgba(242,239,233,0.6)', line: 'rgba(242,239,233,0.22)' },
+          bone: { bg: '#f2efe9', ink: '#0a0a0b', accent: '#d92b11', muted: 'rgba(10,10,11,0.62)', line: 'rgba(10,10,11,0.2)' },
+          vermilion: { bg: '#ff3b1f', ink: '#070708', accent: '#f2efe9', muted: 'rgba(7,7,8,0.72)', line: 'rgba(7,7,8,0.28)' },
+          tungsten: { bg: '#141210', ink: '#f0dfb8', accent: '#e5a93c', muted: 'rgba(240,223,184,0.62)', line: 'rgba(240,223,184,0.22)' }
+        };
+        const p = palettes[act.stock] || palettes.obsidian;
+
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // Oversized Ghost Frame Numeral
+        ctx.save();
+        ctx.fillStyle = p.ink;
+        ctx.globalAlpha = 0.06;
+        ctx.font = '800 680px Syne, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pad2(state.frame), 960, 560);
+        ctx.restore();
+
+        // Matte Bars
+        const m = MATTE_PRESETS[state.matteIndex];
+        const mt = m.top.endsWith('%') ? (parseFloat(m.top) / 100) * 1080 : 0;
+        const ms = m.side.endsWith('%') ? (parseFloat(m.side) / 100) * 1920 : 0;
+
+        // Safe Guides
+        if (state.guides) {
+          ctx.strokeStyle = p.line;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(ms + 96, mt + 54, 1920 - (ms + 96) * 2, 1080 - (mt + 54) * 2);
+        }
+
+        // Eyebrow
+        ctx.fillStyle = p.accent;
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${act.code} · FRM ${pad2(act.start)}–${pad2(act.end)} · ${act.short.toUpperCase()}`, 960, 410);
+
+        // Headline word wrap
+        ctx.fillStyle = p.ink;
+        ctx.font = '800 108px Syne, sans-serif';
+        const words = act.headline.toUpperCase().split(' ');
+        const lines = [];
+        let line = '';
+        words.forEach((w) => {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > 1420) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        });
+        if (line) lines.push(line);
+        const startY = 530 - (lines.length - 1) * 56;
+        lines.forEach((l, i) => ctx.fillText(l, 960, startY + i * 116));
+
+        // Subhead
+        ctx.fillStyle = p.muted;
+        ctx.font = '400 28px "Space Grotesk", sans-serif';
+        ctx.fillText(act.sub.slice(0, 92), 960, startY + lines.length * 116 + 10);
+
+        // Matte Black Bars
+        ctx.fillStyle = '#020203';
+        if (mt > 0) {
+          ctx.fillRect(0, 0, 1920, mt);
+          ctx.fillRect(0, 1080 - mt, 1920, mt);
+        }
+        if (ms > 0) {
+          ctx.fillRect(0, 0, ms, 1080);
+          ctx.fillRect(1920 - ms, 0, ms, 1080);
+        }
+
+        // Metadata Stamp
+        ctx.fillStyle = p.ink;
+        ctx.font = '700 20px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`FRAME 01–90 // TC ${formatTimecode(state.frame)} // FRM ${pad2(state.frame)}/90`, ms + 60, mt + 42);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${m.label} · ${state.shutterAngle}° · ${state.fps}FPS`, 1920 - ms - 60, mt + 42);
+
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `frame-01-90-f${pad2(state.frame)}.png`;
+        a.click();
+        showToast(`EXPORTED FRAME ${pad2(state.frame)} PNG`);
+      }
+
+      // Sync editor form with selected act
+      function loadEditorForAct(actId) {
+        const act = state.acts[actId];
+        if (!act) return;
+        el.editHeadline.value = act.headline;
+        el.editSub.value = act.sub;
+        el.editStock.value = act.stock;
+      }
+
+      // Bind Interactive Controls
+      function bindEvents() {
+        el.btnPlay.addEventListener('click', togglePlayback);
+        el.ctrlPlay.addEventListener('click', togglePlayback);
+
+        const toggleAudio = () => {
+          state.audioOn = !state.audioOn;
+          if (state.audioOn) {
+            ensureAudioCtx();
+            playShutterTick(true);
+          }
+          el.audioIcon.textContent = state.audioOn ? '🔊' : '🔇';
+          el.btnAudio.classList.toggle('is-active', state.audioOn);
+          el.ctrlAudio.textContent = `Shutter Audio: ${state.audioOn ? 'ON' : 'OFF'}`;
+          el.ctrlAudio.classList.toggle('is-active', state.audioOn);
+          showToast(state.audioOn ? 'SHUTTER AUDIO ARMED' : 'SHUTTER AUDIO MUTED');
+        };
+        el.btnAudio.addEventListener('click', toggleAudio);
+        el.ctrlAudio.addEventListener('click', toggleAudio);
+
+        el.btnMatteCycle.addEventListener('click', () => {
+          applyMatte(state.matteIndex + 1);
+          refreshEDL();
+          showToast(`MATTE: ${MATTE_PRESETS[state.matteIndex].label}`);
+        });
+
+        document.querySelectorAll('#matteButtons [data-matte]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = MATTE_PRESETS.findIndex((m) => m.key === btn.dataset.matte);
+            if (idx >= 0) {
+              applyMatte(idx);
+              refreshEDL();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-fps]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.fps = Number(btn.dataset.fps);
+            el.metaFps.textContent = `${state.fps} FPS`;
+            document.querySelectorAll('[data-fps]').forEach((b) => b.classList.toggle('is-active', b === btn));
+            refreshEDL();
+            if (state.playing) startPlayback();
+            showToast(`PLAYBACK: ${state.fps} FPS`);
+          });
+        });
+
+        document.querySelectorAll('[data-shutter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.shutterAngle = Number(btn.dataset.shutter);
+            const exp = Math.round((360 / state.shutterAngle) * state.fps);
+            el.metaShutter.textContent = `${state.shutterAngle}° · 1/${exp}s`;
+            el.telShutter.textContent = `1/${exp}s`;
+            document.querySelectorAll('[data-shutter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+            refreshEDL();
+            renderFrame(state.frame, false);
+          });
+        });
+
+        el.ctrlLoop.addEventListener('click', () => {
+          state.loop = !state.loop;
+          el.ctrlLoop.classList.toggle('is-active', state.loop);
+          el.ctrlLoop.textContent = `Loop: ${state.loop ? 'ON' : 'OFF'}`;
+        });
+
+        const stepFrame = (delta) => {
+          stopPlayback();
+          const next = Math.max(1, Math.min(TOTAL_FRAMES, state.frame + delta));
+          renderFrame(next, false);
+        };
+        el.ctrlPrev.addEventListener('click', () => stepFrame(-1));
+        el.ctrlNext.addEventListener('click', () => stepFrame(1));
+        el.tlPrev.addEventListener('click', () => stepFrame(-1));
+        el.tlNext.addEventListener('click', () => stepFrame(1));
+        el.ctrlReset.addEventListener('click', () => {
+          stopPlayback();
+          jumpToFrame(1, true);
+        });
+
+        el.togGuides.addEventListener('click', () => {
+          state.guides = !state.guides;
+          el.guidesLayer.classList.toggle('is-off', !state.guides);
+          el.togGuides.classList.toggle('is-active', state.guides);
+        });
+
+        el.togCross.addEventListener('click', () => {
+          state.crosshair = !state.crosshair;
+          el.crosshairLayer.classList.toggle('is-off', !state.crosshair);
+          el.togCross.classList.toggle('is-active', state.crosshair);
+        });
+
+        el.togGrain.addEventListener('click', () => {
+          state.grain = !state.grain;
+          el.grainLayer.classList.toggle('is-off', !state.grain);
+          el.togGrain.classList.toggle('is-active', state.grain);
+        });
+
+        el.togInvert.addEventListener('click', () => {
+          state.invert = !state.invert;
+          el.stageShell.classList.toggle('is-inverted', state.invert);
+          el.togInvert.classList.toggle('is-active', state.invert);
+        });
+
+        el.btnExportPng.addEventListener('click', exportFramePng);
+        el.btnScrollTop.addEventListener('click', () => window.scrollTo({ top: getScrollYForFrame(state.frame), behavior: 'smooth' }));
+
+        // Timeline scrubber pointer + keyboard scrubbing
+        let dragging = false;
+        const scrubFromEvent = (clientX) => {
+          const rect = el.tlScrubber.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+          const f = Math.round(pct * (TOTAL_FRAMES - 1)) + 1;
+          stopPlayback();
+          renderFrame(f, false);
+        };
+
+        el.tlScrubber.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          el.tlScrubber.setPointerCapture(e.pointerId);
+          scrubFromEvent(e.clientX);
+        });
+        el.tlScrubber.addEventListener('pointermove', (e) => {
+          if (dragging) scrubFromEvent(e.clientX);
+        });
+        const endDrag = () => { dragging = false; };
+        el.tlScrubber.addEventListener('pointerup', endDrag);
+        el.tlScrubber.addEventListener('pointercancel', endDrag);
+        el.tlScrubber.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); stepFrame(1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFrame(-1); }
+          else if (e.key === ' ') { e.preventDefault(); togglePlayback(); }
+        });
+
+        // Copy & Stock Editor
+        el.editActSelect.addEventListener('change', () => loadEditorForAct(Number(el.editActSelect.value)));
+        el.btnApplyCopy.addEventListener('click', () => {
+          const idx = Number(el.editActSelect.value);
+          const act = state.acts[idx];
+          if (!act) return;
+          act.headline = (el.editHeadline.value || act.headline).trim().toUpperCase();
+          act.sub = (el.editSub.value || act.sub).trim();
+          act.stock = el.editStock.value;
+          renderActCards();
+          refreshEDL();
+          applyActContent(act, true);
+          jumpToFrame(act.start, true);
+          showToast(`UPDATED ${act.code}`);
+        });
+
+        el.btnRestoreCopy.addEventListener('click', () => {
+          state.acts = DEFAULT_ACTS.map((a) => ({ ...a }));
+          loadEditorForAct(Number(el.editActSelect.value));
+          renderActCards();
+          refreshEDL();
+          applyActContent(getActForFrame(state.frame), true);
+          showToast('DEFAULTS RESTORED');
+        });
+
+        // EDL Copy & Download
+        el.btnCopyEdl.addEventListener('click', async () => {
+          const text = generateEDL();
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('EDL COPIED TO CLIPBOARD');
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('EDL COPIED');
+          }
+        });
+
+        el.btnDownloadEdl.addEventListener('click', () => {
+          const blob = new Blob([generateEDL()], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'frame-01-90-manifesto.edl';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('DOWNLOADED .EDL');
+        });
+
+        // Copy Solana Tip Address
+        el.btnCopySol.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(SOL_ADDRESS);
+            showToast('SOLANA ADDRESS COPIED');
+          } catch {
+            showToast(SOL_ADDRESS.slice(0, 12) + '...');
+          }
+        });
+
+        // Global keyboard shortcuts (when not typing in an input)
+        window.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (e.key === ' ') { e.preventDefault(); togglePlayback(); }
+          else if (e.key === 'ArrowRight') { stepFrame(1); }
+          else if (e.key === 'ArrowLeft') { stepFrame(-1); }
+          else if (e.key.toLowerCase() === 'm') {
+            applyMatte(state.matteIndex + 1);
+            refreshEDL();
+          }
+        });
+      }
+
+      // Boot sequence
+      initChrome();
+      applyMatte(0);
+      loadEditorForAct(0);
+      refreshEDL();
+      renderFrame(1, false);
+      bindEvents();
+
+      // Wait briefly for deferred GSAP / ScrollTrigger / SplitType CDNs
+      window.addEventListener('load', () => {
+        setupScrollEngine();
+      });
+
+      // Gentle velocity decay when scroll stops
+      setInterval(() => {
+        if (!state.playing && Math.abs(state.velocity) > 0.05) {
+          state.velocity *= 0.8;
+          if (Math.abs(state.velocity) < 0.05) state.velocity = 0;
+          el.hudVel.textContent = Math.abs(state.velocity).toFixed(2);
+          el.telVel.textContent = `${Math.abs(state.velocity).toFixed(2)} px/f`;
+        }
+      }, 90);
+    })();
+  </script>
+</body>
+</html>
