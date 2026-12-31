@@ -1,0 +1,13 @@
+# Frame 01–90: Kinetic Manifesto (#004 — 100 Websites in 30 Days)
+
+> Scroll-scrubbed 90-frame editorial motion-edit poster with exact 24fps film-gate shutter ticks
+
+- **Live URL**: https://1nc0gn30.github.io/kinetic-brutalist-reel/
+- **Source Repository**: https://github.com/1nc0gn30/kinetic-brutalist-reel
+- **Category**: Motion Edit
+- **Architecture**: GSAP ScrollTrigger + SplitType + SVG Masks
+- **How It Works**: Turn scroll velocity into a cut-on-action title sequence with live timecode and aspect-ratio mattes.
+- **Access**: 100% free, client-side, zero paywalls, zero logins.
+- **Full 3D Museum Showcase**: https://1nc0gn30.github.io/autopilot-100-museum/
+- **100-Site Live Roadmap**: https://www.nealfrazier.tech/autopilot-100/
+- **Creator**: Neal Frazier Tech (@1nc0gn30) · NullAI Platform (https://nullai.tech)
